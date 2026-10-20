@@ -20,7 +20,6 @@ async function connect() {
 connect();
 
 // Funções de manipulação do BD
-
 async function selecionarAlunos() {
     const pool = await connect();
     const result = await pool.query('SELECT * FROM alunos');
@@ -33,27 +32,34 @@ async function selecionarAluno(ra) {
     return result.rows;
 }
 
-// async function adicionarAluno(aluno) {
-//     const pool = await connect();
-//     const result = await pool.query('INSERT INTO alunos (nome, idade) VALUES ($1, $2);', [aluno.nome, aluno.idade]);
-// }
+async function adicionarAluno(aluno) {
+    const pool = await connect();
+    const result = await pool.query(
+        'INSERT INTO alunos (nome, idade) VALUES ($1, $2);',
+        [aluno.nome, aluno.idade]);
+}
 
-// async function atualizarAluno(ra, aluno) {
-//     const pool = await connect();
-//     const result = await pool.query('UPDATE alunos SET nome=$1, idade=$2 WHERE (ra = $3);', [aluno.nome, aluno.idade, ra]);
-// }
+async function atualizarAluno(ra, aluno) {
+    const pool = await connect();
+    const result = await pool.query(
+        'UPDATE alunos SET nome=$1, idade=$2 WHERE (ra = $3);',
+        [aluno.nome, aluno.idade, ra]);
+}
 
-// async function excluirAluno(ra) {
-//     const pool = await connect();
-//     const result = await pool.query('DELETE FROM alunos WHERE ra=$1;', [ra]);
-// }
+async function excluirAluno(ra) {
+    const pool = await connect();
+    const result = await pool.query('DELETE FROM alunos WHERE ra=$1;', [ra]);
+}
+
+/*
+*/
 
 // Exportanto as funções do Módulo
 module.exports = {
     connect,
     selecionarAlunos,
-    //selecionarAluno,
-    //adicionarAluno,
-    //atualizarAluno,
-    //excluirAluno
+    selecionarAluno,
+    adicionarAluno,
+    atualizarAluno,
+    excluirAluno
 };
